@@ -4,7 +4,7 @@ license="GPL-3.0-only"
 
 [[mods]]
 modId="ef_skill_control"
-version="1.0.1"
+version="1.1.0"
 displayName="Epic Fight Skill Control"
 description='''Selectively disables and hides Epic Fight skills. Generates a complete skill catalog for pack designers.'''
 
@@ -27,5 +27,12 @@ side="BOTH"
 modId="epicfight"
 type="required"
 versionRange="[21.17.3.1]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.ef_skill_control]]
+modId="epicskills"
+type="optional"
+versionRange="[21.3.3]"
 ordering="AFTER"
 side="BOTH"

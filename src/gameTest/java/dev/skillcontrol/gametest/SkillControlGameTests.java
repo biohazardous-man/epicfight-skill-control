@@ -21,6 +21,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -30,8 +31,8 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import yesman.epicfight.api.event.types.player.SkillCastEvent;
-import yesman.epicfight.data.loot.function.SetSkillFunction;
 import yesman.epicfight.registry.EpicFightRegistries;
+import yesman.epicfight.registry.entries.EpicFightDataComponentTypes;
 import yesman.epicfight.registry.entries.EpicFightItems;
 import yesman.epicfight.registry.entries.EpicFightSkills;
 import yesman.epicfight.skill.Skill;
@@ -136,7 +137,8 @@ public final class SkillControlGameTests {
     private static LootTable loot(Skill skill) {
         LootTable table = LootTable.lootTable().withPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(EpicFightItems.SKILLBOOK.get()).apply(SetSkillFunction.builder(skill.holder())))).build();
+                .add(LootItem.lootTableItem(EpicFightItems.SKILLBOOK.get())
+                        .apply(SetComponentsFunction.setComponent(EpicFightDataComponentTypes.SKILL.get(), skill.holder())))).build();
         table.setLootTableId(ResourceLocation.fromNamespaceAndPath("ef_skill_control_tests", skill.getRegistryName().getPath()));
         return table;
     }

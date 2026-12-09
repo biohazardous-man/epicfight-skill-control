@@ -2,6 +2,8 @@
 
 Configurable skill control for **Minecraft 1.21.1 / NeoForge 21.1.233+ / Epic Fight 21.17.3.1**. One JAR provides server-side restrictions and client-side hiding. Install it alongside Epic Fight **on the server and every client**. For single-player, install it on the client only.
 
+[Download Skill Control 1.1.0](https://github.com/biohazardous-man/epicfight-skill-control/releases/tag/v1.1.0). To upgrade, replace the previous JAR on the server and every client. Keep your existing configuration.
+
 ## Configuration
 
 The first launch creates `config/epicfight-skill-control.json`. Its `skills` object lists **every skill registered in the installed modpack**, including skills from other addons, weapon skills, and system skills. All skills are enabled by default.
@@ -40,6 +42,16 @@ Cleanup uses vanilla's initial container snapshots and updates for changed slots
 
 Previously learned skills remain in player data but are hidden and unavailable while disabled. After re-enabling a skill, players can select it again; unequipped skills are not automatically re-equipped. Registry entries are retained to preserve references in weapons and saves.
 
+## Epic Fight: Skill Tree
+
+You can install [Epic Fight: Skill Tree 21.3.3](https://modrinth.com/mod/epic-fight-skill-tree/version/JMg5fI2B) on the server and clients. Skill Control also works without it.
+
+The tree hides disabled nodes and their links. Disabled skills do not count as prerequisites. Other prerequisites, unlock conditions, and point costs still apply.
+
+For example, if you disable Roll, you can unlock Phantom Ascent without Roll. Phantom Ascent still costs five ability points in the default tree.
+
+Skill Control keeps prior unlocks and does not refund points. If you re-enable a skill, it becomes a prerequisite again. Skills you already unlocked stay unlocked.
+
 ## Limitations
 
 - Disabling `epicfight:combo_attacks` affects regular attacks, not just special attacks. Test the combat system before disabling system skills.
@@ -49,14 +61,14 @@ Previously learned skills remain in player data but are hidden and unavailable w
 
 ## Build
 
-Use JDK 21. Place the original `epic-fight-21.17.3.1-mc1.21.1-neoforge.jar` in the parent directory of this project.
+Use JDK 21. Place the original `epic-fight-21.17.3.1-mc1.21.1-neoforge.jar` and `epicfight-skilltree-neoforge-21.3.3-1.21.1.jar` in the parent directory of this project. The build does not include either dependency in the output.
 
 ```powershell
 $env:JAVA_HOME = 'C:\path\to\jdk-21'
 .\gradlew.bat build
 ```
 
-Output: `build/libs/epicfight-skill-control-1.0.1.jar`. Automated tests cover configuration generation and preservation.
+Output: `build/libs/epicfight-skill-control-1.1.0.jar`.
 
 ## Tests
 
@@ -68,5 +80,7 @@ Output: `build/libs/epicfight-skill-control-1.0.1.jar`. Automated tests cover co
 Unit tests cover catalog generation and updates, setting preservation, escaped text and exact numeric values, and rejection of invalid configuration without overwriting the file.
 
 GameTest covers skill restrictions, save loading, passive skills, weapon special attacks, books, and loot. Container coverage includes initial and incremental slot/cursor synchronization, in-place skill component changes, suppressed updates, and full resynchronization.
+
+To run GameTest with Skill Tree installed, use `.\gradlew.bat runGameTestServer -PwithSkillTree`. The tests check prerequisites, point costs, unlocks, and saved progress.
 
 The test mod in `src/gameTest` is used only in development runs and is not included in the release JAR.

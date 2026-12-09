@@ -11,8 +11,15 @@
     "TridentCapabilityMixin",
     "ServerPayloadMixin",
     "SkillBookItemMixin",
-    "LootTableMixin"
+    "LootTableMixin",
+    "epicskills.SkillTreeProgressionMixin",
+    "epicskills.SkillTreeCommandMixin",
+    "epicskills.CommonTreeNodeMixin"
   ],
-  "client": ["client.SkillEditScreenMixin", "client.CreativeModeTabsAccessor"],
+  "client": [
+    "client.SkillEditScreenMixin",
+    "client.CreativeModeTabsAccessor",
+    "epicskills.client.TreePageMixin"
+  ],
   "injectors": { "defaultRequire": 1 }
 }
